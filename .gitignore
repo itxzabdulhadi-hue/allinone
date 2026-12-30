@@ -1,0 +1,17 @@
+# Next.js
+/.next/
+/out/
+node_modules/
+npm-debug.log*
+.env
+.env.local
+.env*.local
+
+# Runtime local database & user uploads (keep data safe on VPS)
+/data/
+/public/uploads/
+
+# OS / Misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

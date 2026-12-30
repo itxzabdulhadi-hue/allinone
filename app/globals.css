@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   DEVZARD THEME SYSTEM: White · Silver · Black · OLED
+   ========================================================= */
+:root,
+[data-theme='white'] {
+  --dz-bg: #ffffff;
+  --dz-bg-subtle: #f5f5f7;
+  --dz-surface: #ffffff;
+  --dz-surface-elevated: #f4f4f5;
+  --dz-border: #e4e4e7;
+  --dz-border-strong: #d4d4d8;
+  --dz-text: #09090b;
+  --dz-text-muted: #52525b;
+  --dz-text-subtle: #71717a;
+  --dz-accent: #09090b;
+  --dz-accent-fg: #ffffff;
+  --dz-accent-hover: #27272a;
+  --dz-cyan: #0ea5e9;
+  --dz-nav: rgba(255, 255, 255, 0.88);
+  --dz-hero-bg: linear-gradient(135deg, #09090b 0%, #18181b 52%, #27272a 100%);
+  color-scheme: light;
+}
+
+[data-theme='silver'] {
+  --dz-bg: #dfe3e8;
+  --dz-bg-subtle: #d2d7de;
+  --dz-surface: #eceff2;
+  --dz-surface-elevated: #e1e5ea;
+  --dz-border: #bcc3cd;
+  --dz-border-strong: #9ca3af;
+  --dz-text: #0f172a;
+  --dz-text-muted: #475569;
+  --dz-text-subtle: #64748b;
+  --dz-accent: #1e293b;
+  --dz-accent-fg: #f8fafc;
+  --dz-accent-hover: #334155;
+  --dz-cyan: #0284c7;
+  --dz-nav: rgba(223, 227, 232, 0.9);
+  --dz-hero-bg: linear-gradient(135deg, #1e293b 0%, #334155 55%, #475569 100%);
+  color-scheme: light;
+}
+
+[data-theme='black'] {
+  --dz-bg: #0e0e11;
+  --dz-bg-subtle: #141418;
+  --dz-surface: #18181d;
+  --dz-surface-elevated: #222229;
+  --dz-border: #2c2c35;
+  --dz-border-strong: #3f3f4c;
+  --dz-text: #f4f4f5;
+  --dz-text-muted: #a1a1aa;
+  --dz-text-subtle: #71717a;
+  --dz-accent: #f4f4f5;
+  --dz-accent-fg: #09090b;
+  --dz-accent-hover: #e4e4e7;
+  --dz-cyan: #38bdf8;
+  --dz-nav: rgba(14, 14, 17, 0.88);
+  --dz-hero-bg: linear-gradient(135deg, #09090b 0%, #18181d 55%, #27272a 100%);
+  color-scheme: dark;
+}
+
+[data-theme='oled'] {
+  --dz-bg: #000000;
+  --dz-bg-subtle: #050506;
+  --dz-surface: #0a0a0c;
+  --dz-surface-elevated: #141417;
+  --dz-border: #1e1e23;
+  --dz-border-strong: #303038;
+  --dz-text: #ffffff;
+  --dz-text-muted: #9ca3af;
+  --dz-text-subtle: #6b7280;
+  --dz-accent: #ffffff;
+  --dz-accent-fg: #000000;
+  --dz-accent-hover: #e5e7eb;
+  --dz-cyan: #38bdf8;
+  --dz-nav: rgba(0, 0, 0, 0.92);
+  --dz-hero-bg: linear-gradient(135deg, #000000 0%, #09090b 60%, #111115 100%);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  body {
+    background-color: var(--dz-bg);
+    color: var(--dz-text);
+    @apply antialiased transition-colors duration-200;
+  }
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-tech {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.55);
+}
+
+.dz-hero-bg {
+  background: var(--dz-hero-bg);
+}
+
+.dz-nav {
+  background-color: var(--dz-nav);
+  border-bottom: 1px solid var(--dz-border);
+}
+
+@layer components {
+  .input-field {
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border-strong);
+    color: var(--dz-text);
+    @apply w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition;
+  }
+  .input-field::placeholder {
+    color: var(--dz-text-subtle);
+  }
+  .input-field:focus {
+    border-color: var(--dz-cyan);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+  }
+
+  .btn-primary {
+    background-color: var(--dz-accent);
+    color: var(--dz-accent-fg);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--dz-accent-hover);
+  }
+
+  .btn-secondary {
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border-strong);
+    color: var(--dz-text);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--dz-surface-elevated);
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .card-surface {
+    background-color: var(--dz-surface);
+    border: 1px solid var(--dz-border);
+    @apply rounded-2xl shadow-sm transition-colors duration-200;
+  }
+}
+
+/* Harmonize subtle helper colors inside silver / black / oled */
+[data-theme='black'] .dz-themed select option,
+[data-theme='oled'] .dz-themed select option {
+  background-color: #141418;
+  color: #f4f4f5;
+}
+
+/* Keep merchant storefront previews faithful to their own light/dark setting */
+.dz-storefront-scope {
+  isolation: isolate;
+}
+
+/* Ensure real Devzard logo emblem always sits on a crisp pure-white plate */
+.dz-logo-plate {
+  background-color: #ffffff !important;
+}
